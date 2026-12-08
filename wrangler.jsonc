@@ -1,0 +1,34 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ai-brand-visibility-template",
+	"compatibility_date": "2025-10-08",
+	"main": "./workers/app.ts",
+	"upload_source_maps": true,
+	"observability": {
+		"enabled": true
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "AEO_KV",
+			"id": "b7d7ba960462400aaf819f14ed103179"
+		}
+	],
+	"queues": {
+		"producers": [
+			{
+				"queue": "auapw-admin-ai",
+				"binding": "BRAND_VISIBILITY_QUEUE"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "auapw-admin-ai",
+				"max_batch_size": 5,
+				"max_concurrency": 10
+			}
+		]
+	}
+}
